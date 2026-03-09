@@ -1,10 +1,11 @@
 package com.example.demo.service;
 
-import com.example.demo.entity.Producto;
+import com.example.demo.dto.ProductoRequestDTO;
+import com.example.demo.dto.ProductoResponseDTO;
 
 public interface ProductoService {
 //    CRUD
-    Producto crearProducto(Producto producto);
+    ProductoResponseDTO crearProducto(ProductoRequestDTO producto);
 
 }
 

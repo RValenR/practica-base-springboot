@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.ProductoRequestDTO;
+import com.example.demo.dto.ProductoResponseDTO;
 import com.example.demo.entity.Producto;
 import com.example.demo.service.ProductoService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,9 +18,9 @@ public class ProductoController {
 
     //    Creacion
     @PostMapping
-    public ResponseEntity<Producto> crearProducto(@RequestBody Producto producto) {
+    public ResponseEntity<ProductoResponseDTO> crearProducto(@RequestBody ProductoRequestDTO producto) {
         try {
-            Producto nuevoProducto = productoService.crearProducto((producto));
+            ProductoResponseDTO nuevoProducto = productoService.crearProducto((producto));
             return new ResponseEntity<>(nuevoProducto, HttpStatus.CREATED);
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().build();
