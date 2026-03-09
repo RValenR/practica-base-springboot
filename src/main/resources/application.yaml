@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: demo
+
+  datasource:
+    url: jdbc:mysql://srv1780.hstgr.io/u944555991_des_ecomme_db
+    username: u944555991_des_ecomme_db
+    password: des_ecomme_db.Pass01
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+  jackson:
+    deserialization:
+      fail-on-null-for-primitives: false
